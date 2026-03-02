@@ -5,6 +5,10 @@
 #include "Components/SplineComponent.h"
 #include "GroundSplineActor.generated.h"
 
+#if WITH_EDITOR
+struct FPropertyChangedEvent;
+#endif
+
 UCLASS(Blueprintable)
 class TEST_TUTO_API AGroundSplineActor : public AActor
 {
@@ -46,6 +50,10 @@ public:
 	/** Visual size for generated/intermediate spline display in viewport. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Display", meta = (ClampMin = "0.1", ClampMax = "20.0"))
 	float SplinePointVisualSize = 2.0f;
+
+	/** Reparameterization density used by both splines (engine "Reparam Steps Per Segment"). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Display", meta = (ClampMin = "2", ClampMax = "256"))
+	int32 ReparamStepsPerSegment = 16;
 
 	/** Color used by manual control spline (unselected). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Display|Control")
@@ -128,7 +136,7 @@ public:
 	bool bDrawDebugTrace = false;
 
 	/** Number of virtual non-editable points inserted between two manual points. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Snap", meta = (ClampMin = "0", ClampMax = "128"))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Snap", meta = (ClampMin = "0", ClampMax = "512"))
 	int32 SubdivisionsPerSegment = 8;
 
 	/** Show control spline in editor. */

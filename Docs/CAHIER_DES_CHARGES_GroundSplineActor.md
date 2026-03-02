@@ -52,8 +52,16 @@ Usage cible: chemins, routes, rails, sentiers, tuyaux, guides de level design.
 ### 3.2 Composants
 
 1. `DefaultSceneRoot` (racine)
-2. `Spline` (`SplineComponent`) - **obligatoire**
-3. `SplineMesh` dynamiques - **optionnel** (crees a l execution)
+2. `ControlSpline` (`SplineComponent`) - **obligatoire**, spline manuelle editable
+3. `Spline` (`SplineComponent`) - spline de rendu generee (points intermediaires, non controlee directement)
+4. `SplineMesh` dynamiques - **optionnel** (crees a l execution)
+
+Note implementation C++ actuelle:
+- Le root component reste `Spline` pour compatibilite des instances existantes.
+- `ControlSpline` reste la spline manuelle editable (handles utilisateur).
+- Le header de l actor declare explicitement `FPropertyChangedEvent` (scope editor) pour fiabiliser IntelliSense hors build unity/PCH implicite.
+- La notification d affichage spline editor utilise l API experimentale UE et est encadree pour eviter les alertes deprecation C4996 sans changer le comportement.
+- `SubdivisionsPerSegment` est expose avec une borne max de `512` cote C++ (Details panel).
 
 ### 3.3 Variables exposees (Details panel)
 
@@ -68,6 +76,7 @@ Usage cible: chemins, routes, rails, sentiers, tuyaux, guides de level design.
 | `GroundOffsetZ` | Float | `0.0` | Instance Editable | Decalage final en Z apres hit |
 | `SubdivisionsPerSegment` | Integer | `8` | Instance Editable | Nombre de points intermediaires non controlables entre 2 points manuels |
 | `PreserveManualKeys` | Boolean | `true` | Instance Editable | Conserver les points manuels comme seules cles de controle |
+| `ReparamStepsPerSegment` | Integer | `16` | Instance Editable | Densite de reparametrage appliquee aux splines (`Reparam Steps Per Segment`) |
 
 Variables optionnelles pour rendu:
 

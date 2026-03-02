@@ -14,11 +14,13 @@ AGroundSplineActor::AGroundSplineActor()
 
 	SplineComponent = CreateDefaultSubobject<USplineComponent>(TEXT("Spline"));
 	SetRootComponent(SplineComponent);
+	SplineComponent->SetIsVisualizationComponent(true);
 	SplineComponent->SetDrawDebug(true);
+	SplineComponent->SetVisibility(true);
 
 	ControlSplineComponent = CreateDefaultSubobject<USplineComponent>(TEXT("ControlSpline"));
 	ControlSplineComponent->SetupAttachment(SplineComponent);
-	ControlSplineComponent->SetIsVisualizationComponent(true);
+	ControlSplineComponent->SetIsVisualizationComponent(false);
 	ControlSplineComponent->SetDrawDebug(true);
 	ControlSplineComponent->SetVisibility(true);
 
@@ -39,6 +41,7 @@ void AGroundSplineActor::ApplySplineDisplaySettings()
 
 	// Generated path spline style.
 	SplineComponent->ScaleVisualizationWidth = SplinePointVisualSize;
+	SplineComponent->ReparamStepsPerSegment = ReparamStepsPerSegment;
 	if (bUseCustomSplineColors)
 	{
 		SplineComponent->SetUnselectedSplineSegmentColor(UnselectedSplineColor);
@@ -47,6 +50,7 @@ void AGroundSplineActor::ApplySplineDisplaySettings()
 	}
 
 	// Manual control spline style.
+	ControlSplineComponent->ReparamStepsPerSegment = ReparamStepsPerSegment;
 	ControlSplineComponent->ScaleVisualizationWidth = bControlPointsOnly ? 0.01f : ControlSplineVisualSize;
 	ControlSplineComponent->SetUnselectedSplineSegmentColor(ControlUnselectedColor);
 	ControlSplineComponent->SetSelectedSplineSegmentColor(ControlSelectedColor);
@@ -74,11 +78,13 @@ void AGroundSplineActor::ApplySplineDisplaySettings()
 	}
 #endif
 
+	PRAGMA_DISABLE_DEPRECATION_WARNINGS
 	SplineComponent->GetOnSplineDisplayChanged().Broadcast();
 	if (bShowControlSpline)
 	{
 		ControlSplineComponent->GetOnSplineDisplayChanged().Broadcast();
 	}
+	PRAGMA_ENABLE_DEPRECATION_WARNINGS
 }
 
 void AGroundSplineActor::Tick(float DeltaSeconds)

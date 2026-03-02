@@ -18,3 +18,6 @@ Then verify project compile rules with a lightweight UBT invocation when relevan
 - Public headers in `Source/Test_tuto/Public/...`
 - Source files in `Source/Test_tuto/Private/...`
 
+## Documentation contract
+- Always read `Docs/CAHIER_DES_CHARGES_GroundSplineActor.md` before editing `GroundSplineActor` code.
+- After each modification to `GroundSplineActor` code or behavior, update `Docs/CAHIER_DES_CHARGES_GroundSplineActor.md` accordingly in the same change set.
