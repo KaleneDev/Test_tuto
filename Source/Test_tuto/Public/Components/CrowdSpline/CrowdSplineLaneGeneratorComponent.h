@@ -63,4 +63,7 @@ private:
 private:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<USplineComponent>> GeneratedLaneSplines;
+
+	UPROPERTY(Transient)
+	int32 ActiveLaneCount = 0;
 };

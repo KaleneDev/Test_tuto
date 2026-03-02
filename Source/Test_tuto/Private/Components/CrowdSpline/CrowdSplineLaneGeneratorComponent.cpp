@@ -63,10 +63,15 @@ void UCrowdSplineLaneGeneratorComponent::ClearGeneratedLanes()
 	{
 		if (Lane)
 		{
-			Lane->DestroyComponent();
+			Lane->ClearSplinePoints(false);
+			Lane->SetClosedLoop(false, false);
+			Lane->SetVisibility(false);
+			Lane->SetHiddenInGame(true);
+			Lane->SetDrawDebug(false);
+			Lane->UpdateSpline();
 		}
 	}
-	GeneratedLaneSplines.Reset();
+	ActiveLaneCount = 0;
 }
 
 void UCrowdSplineLaneGeneratorComponent::RebuildLanesFromSpline(USplineComponent* SourceSpline)
@@ -90,22 +95,40 @@ void UCrowdSplineLaneGeneratorComponent::RebuildLanesFromSpline(USplineComponent
 	}
 
 	TArray<int32> LaneOffsets;
-	BuildLaneOffsets(LaneOffsets);
+	const int32 DesiredLaneCount = BuildLaneOffsets(LaneOffsets);
+	ActiveLaneCount = DesiredLaneCount;
 
-	for (int32 LaneId = 0; LaneId < LaneOffsets.Num(); ++LaneId)
+	if (GeneratedLaneSplines.Num() < DesiredLaneCount)
+	{
+		for (int32 Index = GeneratedLaneSplines.Num(); Index < DesiredLaneCount; ++Index)
+		{
+			const FName LaneName = FName(*FString::Printf(TEXT("CrowdLane_%d"), Index));
+			USplineComponent* LaneSpline = NewObject<USplineComponent>(Owner, LaneName);
+			if (!LaneSpline)
+			{
+				continue;
+			}
+
+			LaneSpline->SetupAttachment(Owner->GetRootComponent());
+			LaneSpline->RegisterComponent();
+			GeneratedLaneSplines.Add(LaneSpline);
+		}
+	}
+
+	for (int32 LaneId = 0; LaneId < DesiredLaneCount; ++LaneId)
 	{
 		const int32 LaneOffsetIndex = LaneOffsets[LaneId];
-		const FName LaneName = FName(*FString::Printf(TEXT("CrowdLane_%d"), LaneId));
-		USplineComponent* LaneSpline = NewObject<USplineComponent>(Owner, LaneName);
+		USplineComponent* LaneSpline = GeneratedLaneSplines.IsValidIndex(LaneId) ? GeneratedLaneSplines[LaneId] : nullptr;
 		if (!LaneSpline)
 		{
 			continue;
 		}
 
-		LaneSpline->SetupAttachment(Owner->GetRootComponent());
-		LaneSpline->RegisterComponent();
+		LaneSpline->ClearSplinePoints(false);
 		LaneSpline->SetClosedLoop(SourceSpline->IsClosedLoop(), false);
 		LaneSpline->ReparamStepsPerSegment = SourceSpline->ReparamStepsPerSegment;
+		LaneSpline->SetVisibility(true);
+		LaneSpline->SetHiddenInGame(false);
 		LaneSpline->SetDrawDebug(bDrawLaneDebug);
 
 		for (int32 PointIndex = 0; PointIndex < SourcePointCount; ++PointIndex)
@@ -119,16 +142,35 @@ void UCrowdSplineLaneGeneratorComponent::RebuildLanesFromSpline(USplineComponent
 		}
 
 		LaneSpline->UpdateSpline();
-		GeneratedLaneSplines.Add(LaneSpline);
+	}
+
+	for (int32 LaneId = DesiredLaneCount; LaneId < GeneratedLaneSplines.Num(); ++LaneId)
+	{
+		USplineComponent* LaneSpline = GeneratedLaneSplines[LaneId];
+		if (!LaneSpline)
+		{
+			continue;
+		}
+
+		LaneSpline->ClearSplinePoints(false);
+		LaneSpline->SetClosedLoop(false, false);
+		LaneSpline->SetVisibility(false);
+		LaneSpline->SetHiddenInGame(true);
+		LaneSpline->SetDrawDebug(false);
+		LaneSpline->UpdateSpline();
 	}
 }
 
 USplineComponent* UCrowdSplineLaneGeneratorComponent::GetLaneSplineById(int32 LaneId) const
 {
+	if (LaneId < 0 || LaneId >= ActiveLaneCount)
+	{
+		return nullptr;
+	}
 	return GeneratedLaneSplines.IsValidIndex(LaneId) ? GeneratedLaneSplines[LaneId] : nullptr;
 }
 
 int32 UCrowdSplineLaneGeneratorComponent::GetLaneCount() const
 {
-	return GeneratedLaneSplines.Num();
+	return ActiveLaneCount;
 }

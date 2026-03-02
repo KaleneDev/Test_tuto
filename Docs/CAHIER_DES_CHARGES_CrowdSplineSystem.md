@@ -22,6 +22,7 @@ Creer un systeme C++ pour:
 2. `UCrowdSplineLaneGeneratorComponent`
 - Genere les lanes gauche/centre/droite.
 - Gere `LaneSpacing`, projection sol optionnelle, debug des lanes.
+- Reutilise les `SplineComponent` de lanes existants au rebuild (pas de destruction systematique) pour eviter les crashes editor pendant le deplacement de points.
 
 3. `UCrowdSplineAssignmentComponent`
 - Gere l assignation des acteurs:
@@ -134,4 +135,3 @@ Dans `CrowdSplineTypes.h`:
 
 Document: Cahier des charges - Crowd Spline System  
 Version: 1.0
-
