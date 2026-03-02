@@ -1,0 +1,23 @@
+# Ignore everything by default
+*
+
+# Keep gitignore tracked
+!.gitignore
+!AGENT.md
+!AGENTS.md
+
+# Keep only GroundSplineActor source files
+!/Source/
+!/Source/Test_tuto/
+!/Source/Test_tuto/Public/
+!/Source/Test_tuto/Public/Actors/
+!/Source/Test_tuto/Public/Actors/GroundSplineActor/
+!/Source/Test_tuto/Public/Actors/GroundSplineActor/GroundSplineActor.h
+!/Source/Test_tuto/Private/
+!/Source/Test_tuto/Private/Actors/
+!/Source/Test_tuto/Private/Actors/GroundSplineActor/
+!/Source/Test_tuto/Private/Actors/GroundSplineActor/GroundSplineActor.cpp
+
+# Keep Docs file for GroundSplineActor specs
+!/Docs/
+!/Docs/CAHIER_DES_CHARGES_GroundSplineActor.md
