@@ -135,6 +135,16 @@ void AGroundSplineActor::OnConstruction(const FTransform& Transform)
 void AGroundSplineActor::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
 {
 	Super::PostEditChangeProperty(PropertyChangedEvent);
+
+	const FName PropertyName = PropertyChangedEvent.GetPropertyName();
+	const bool bPresetChanged =
+		PropertyName == GET_MEMBER_NAME_CHECKED(AGroundSplineActor, bUsePresetSettings) ||
+		PropertyName == GET_MEMBER_NAME_CHECKED(AGroundSplineActor, PresetProfile);
+	if (bUsePresetSettings && bPresetChanged)
+	{
+		ApplyPresetProfile();
+	}
+
 	ApplySplineDisplaySettings();
 
 	if (bUpdateOnSplineChanged)
@@ -444,5 +454,60 @@ FVector AGroundSplineActor::GetPointPositionAtGround(int32 PointIndex) const
 
 void AGroundSplineActor::ReSnapNow()
 {
+	UpdateSplinePointsToGround();
+}
+
+void AGroundSplineActor::ApplyPresetProfile()
+{
+	switch (PresetProfile)
+	{
+	case EGroundSplinePreset::Balanced:
+		SubdivisionsPerSegment = 16;
+		ReparamStepsPerSegment = 16;
+		TraceDistance = 100000.f;
+		UpwardTraceDistance = 100000.f;
+		TraceOriginOffset = 50.f;
+		bTraceBothDirections = true;
+		bDrawDebugTrace = false;
+		break;
+
+	case EGroundSplinePreset::HighQuality:
+		SubdivisionsPerSegment = 128;
+		ReparamStepsPerSegment = 64;
+		TraceDistance = 200000.f;
+		UpwardTraceDistance = 200000.f;
+		TraceOriginOffset = 100.f;
+		bTraceBothDirections = true;
+		bDrawDebugTrace = false;
+		break;
+
+	case EGroundSplinePreset::Performance:
+		SubdivisionsPerSegment = 4;
+		ReparamStepsPerSegment = 8;
+		TraceDistance = 50000.f;
+		UpwardTraceDistance = 50000.f;
+		TraceOriginOffset = 50.f;
+		bTraceBothDirections = false;
+		bDrawDebugTrace = false;
+		break;
+
+	case EGroundSplinePreset::Debug:
+		SubdivisionsPerSegment = 8;
+		ReparamStepsPerSegment = 16;
+		TraceDistance = 100000.f;
+		UpwardTraceDistance = 100000.f;
+		TraceOriginOffset = 50.f;
+		bTraceBothDirections = true;
+		bDrawDebugTrace = true;
+		break;
+	}
+
+	SubdivisionsPerSegment = FMath::Clamp(SubdivisionsPerSegment, 0, 512);
+	ReparamStepsPerSegment = FMath::Clamp(ReparamStepsPerSegment, 2, 256);
+	TraceDistance = FMath::Clamp(TraceDistance, 100.f, 1000000.f);
+	UpwardTraceDistance = FMath::Clamp(UpwardTraceDistance, 100.f, 1000000.f);
+	TraceOriginOffset = FMath::Clamp(TraceOriginOffset, 0.f, 500.f);
+
+	ApplySplineDisplaySettings();
 	UpdateSplinePointsToGround();
 }

@@ -10,14 +10,31 @@
 !/Source/
 !/Source/Test_tuto/
 !/Source/Test_tuto/Public/
+!/Source/Test_tuto/Public/CrowdSpline/
+!/Source/Test_tuto/Public/CrowdSpline/CrowdSplineTypes.h
 !/Source/Test_tuto/Public/Actors/
+!/Source/Test_tuto/Public/Actors/CrowdSpline/
+!/Source/Test_tuto/Public/Actors/CrowdSpline/CrowdSplineManagerActor.h
 !/Source/Test_tuto/Public/Actors/GroundSplineActor/
 !/Source/Test_tuto/Public/Actors/GroundSplineActor/GroundSplineActor.h
+!/Source/Test_tuto/Public/Components/
+!/Source/Test_tuto/Public/Components/CrowdSpline/
+!/Source/Test_tuto/Public/Components/CrowdSpline/CrowdSplineAssignmentComponent.h
+!/Source/Test_tuto/Public/Components/CrowdSpline/CrowdSplineFollowerComponent.h
+!/Source/Test_tuto/Public/Components/CrowdSpline/CrowdSplineLaneGeneratorComponent.h
 !/Source/Test_tuto/Private/
 !/Source/Test_tuto/Private/Actors/
+!/Source/Test_tuto/Private/Actors/CrowdSpline/
+!/Source/Test_tuto/Private/Actors/CrowdSpline/CrowdSplineManagerActor.cpp
 !/Source/Test_tuto/Private/Actors/GroundSplineActor/
 !/Source/Test_tuto/Private/Actors/GroundSplineActor/GroundSplineActor.cpp
+!/Source/Test_tuto/Private/Components/
+!/Source/Test_tuto/Private/Components/CrowdSpline/
+!/Source/Test_tuto/Private/Components/CrowdSpline/CrowdSplineAssignmentComponent.cpp
+!/Source/Test_tuto/Private/Components/CrowdSpline/CrowdSplineFollowerComponent.cpp
+!/Source/Test_tuto/Private/Components/CrowdSpline/CrowdSplineLaneGeneratorComponent.cpp
 
 # Keep Docs file for GroundSplineActor specs
 !/Docs/
 !/Docs/CAHIER_DES_CHARGES_GroundSplineActor.md
+!/Docs/CAHIER_DES_CHARGES_CrowdSplineSystem.md

@@ -62,6 +62,7 @@ Note implementation C++ actuelle:
 - Le header de l actor declare explicitement `FPropertyChangedEvent` (scope editor) pour fiabiliser IntelliSense hors build unity/PCH implicite.
 - La notification d affichage spline editor utilise l API experimentale UE et est encadree pour eviter les alertes deprecation C4996 sans changer le comportement.
 - `SubdivisionsPerSegment` est expose avec une borne max de `512` cote C++ (Details panel).
+- Un mode `Quick Setup` est disponible via presets (`Balanced`, `High Quality`, `Performance`, `Debug`) avec un bouton `ApplyPresetProfile()` (`Call In Editor`).
 
 ### 3.3 Variables exposees (Details panel)
 
@@ -77,6 +78,8 @@ Note implementation C++ actuelle:
 | `SubdivisionsPerSegment` | Integer | `8` | Instance Editable | Nombre de points intermediaires non controlables entre 2 points manuels |
 | `PreserveManualKeys` | Boolean | `true` | Instance Editable | Conserver les points manuels comme seules cles de controle |
 | `ReparamStepsPerSegment` | Integer | `16` | Instance Editable | Densite de reparametrage appliquee aux splines (`Reparam Steps Per Segment`) |
+| `UsePresetSettings` | Boolean | `false` | Instance Editable | Active l interface de presets rapide |
+| `PresetProfile` | Enum | `Balanced` | Instance Editable | Profil de reglage rapide pour appliquer un lot de valeurs |
 
 Variables optionnelles pour rendu:
 

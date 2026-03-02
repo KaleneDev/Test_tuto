@@ -9,6 +9,15 @@
 struct FPropertyChangedEvent;
 #endif
 
+UENUM(BlueprintType)
+enum class EGroundSplinePreset : uint8
+{
+	Balanced UMETA(DisplayName = "Balanced"),
+	HighQuality UMETA(DisplayName = "High Quality"),
+	Performance UMETA(DisplayName = "Performance"),
+	Debug UMETA(DisplayName = "Debug")
+};
+
 UCLASS(Blueprintable)
 class TEST_TUTO_API AGroundSplineActor : public AActor
 {
@@ -30,6 +39,14 @@ public:
 	/** Enable/disable point projection to ground. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Snap")
 	bool bSnapToGround = true;
+
+	/** Enable quick preset workflow for easier setup in Details panel. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Quick Setup")
+	bool bUsePresetSettings = false;
+
+	/** Preset profile used when applying quick setup. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Quick Setup", meta = (EditCondition = "bUsePresetSettings"))
+	EGroundSplinePreset PresetProfile = EGroundSplinePreset::Balanced;
 
 	/** Apply custom colors for spline display in viewport. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spline|Display")
@@ -174,6 +191,10 @@ public:
 	/** Manual editor button to re-run snap logic. */
 	UFUNCTION(BlueprintCallable, CallInEditor, Category = "Spline")
 	void ReSnapNow();
+
+	/** Apply selected quick preset values to simplify configuration. */
+	UFUNCTION(BlueprintCallable, CallInEditor, Category = "Spline|Quick Setup")
+	void ApplyPresetProfile();
 
 	virtual void OnConstruction(const FTransform& Transform) override;
 
